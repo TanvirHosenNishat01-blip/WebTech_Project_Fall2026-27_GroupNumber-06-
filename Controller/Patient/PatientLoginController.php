@@ -1,5 +1,5 @@
 <?php
-// Patient Login Controller: Validates credentials, verifies Patient role, sets Session & Cookie
+// Patient Login Controller: Validates credentials, verifies Patient role, sets Session & Cookies
 require_once __DIR__ . "/../../Model/db.php";
 session_start();
 
