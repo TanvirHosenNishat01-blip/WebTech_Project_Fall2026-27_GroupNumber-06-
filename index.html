@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeFlow - Blood Link &amp; Emergency Network</title>
+    <link rel="stylesheet" href="View/Design/Home.css">
+</head>
+<body>
+    <!-- Hero banner -->
+    <section class="hero">
+        <div class="hero-inner">
+            <span class="hero-pill">Live Emergency Blood Network</span>
+            <h1>LifeFlow: Blood Link &amp; Emergency Network</h1>
+            <p>
+                A unified MVC platform connecting <strong>Patients</strong>, <strong>Blood Banks</strong>, and
+                <strong>Admins</strong> for fast blood availability tracking, request verification, and emergency fulfillment.
+            </p>
+            <div class="hero-actions">
+                <a href="View/Pages/Login.php" class="btn-hero-light">Common Log In (Any Role)</a>
+                <a href="#rolePortals" class="btn-hero-outline">Choose Role Portal &darr;</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live database stats -->
+    <div class="live-strip">
+        <div class="live-stat">
+            <div class="value" id="statBanks">...</div>
+            <div class="label">Blood Banks Online</div>
+        </div>
+        <div class="live-stat">
+            <div class="value" id="statUnits" style="color: #b91c1c;">...</div>
+            <div class="label">Blood Units Ready</div>
+        </div>
+        <div class="live-stat">
+            <div class="value" id="statPatients" style="color: #0f766e;">...</div>
+            <div class="label">Registered Patients</div>
+        </div>
+        <div class="live-stat">
+            <div class="value" id="statAlerts" style="color: #d97706;">...</div>
+            <div class="label">Active Alerts</div>
+        </div>
+    </div>
+
+    <main class="home-wrap">
+        <!-- Role login cards -->
+        <section class="home-section" id="rolePortals">
+            <div class="section-head">
+                <h2>Choose Your Role Portal to Log In</h2>
+                <p>Click any role card to sign in directly for that role, or use <strong>Common Log In</strong> above.</p>
+            </div>
+
+            <div class="portal-grid">
+                <!-- Patient Card -->
+                <div class="portal-card portal-patient" id="card-patient" onclick="selectRoleCard('patient', 'View/Pages/Patient/Login.php')">
+                    <div>
+                        <div class="portal-icon">P</div>
+                        <h3>Patient Portal</h3>
+                        <p>Search live blood inventory, submit emergency requests, update or cancel pending requests, and track status.</p>
+                        <div class="feature-tags">
+                            <span>Live AJAX Stock</span>
+                            <span>Post Request</span>
+                            <span>Track History</span>
+                        </div>
+                    </div>
+                    <div class="portal-actions">
+                        <a href="View/Pages/Patient/Login.php" class="portal-btn" onclick="event.stopPropagation()">Log In as Patient</a>
+                        <div class="portal-sublink">
+                            New patient? <a href="View/Pages/Patient/Registration.php" onclick="event.stopPropagation()">Register here</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blood Bank Card -->
+                <div class="portal-card portal-bank" id="card-bank" onclick="selectRoleCard('bank', 'View/Pages/BloodBank/Login.php')">
+                    <div>
+                        <div class="portal-icon">BB</div>
+                        <h3>Blood Bank Portal</h3>
+                        <p>Manage blood unit stock (Add/Update/Delete), fulfill Admin-verified patient requests, and post shortage alerts.</p>
+                        <div class="feature-tags">
+                            <span>Inventory CRUD</span>
+                            <span>Fulfill Requests</span>
+                            <span>Broadcasts</span>
+                        </div>
+                    </div>
+                    <div class="portal-actions">
+                        <a href="View/Pages/BloodBank/Login.php" class="portal-btn" onclick="event.stopPropagation()">Log In as Blood Bank</a>
+                        <div class="portal-sublink">
+                            New blood bank? <a href="View/Pages/BloodBank/Registration.php" onclick="event.stopPropagation()">Register here</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin Card -->
+                <div class="portal-card portal-admin" id="card-admin" onclick="selectRoleCard('admin', 'View/Pages/Admin/Login.php')">
+                    <div>
+                        <div class="portal-icon">A</div>
+                        <h3>Admin Portal</h3>
+                        <p>Verify patient requests before fulfillment, manage users and blood bank reserves, and moderate emergency alerts.</p>
+                        <div class="feature-tags">
+                            <span>Verify Requests</span>
+                            <span>Manage Users</span>
+                            <span>Audit Stock</span>
+                        </div>
+                    </div>
+                    <div class="portal-actions">
+                        <a href="View/Pages/Admin/Login.php" class="portal-btn" onclick="event.stopPropagation()">Log In as Admin</a>
+                        <div class="portal-sublink">
+                            New admin? <a href="View/Pages/Admin/Registration.php" onclick="event.stopPropagation()">Register here</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Workflow steps -->
+        <section class="home-section">
+            <div class="section-head">
+                <h2>Interactive 3-Role Workflow</h2>
+                <p>Click any step below to see how Patient, Blood Bank, and Admin work together in MySQL.</p>
+            </div>
+
+            <div class="stepper">
+                <button type="button" class="step-btn active" id="step-1" onclick="activateStep(1, 'bank')">
+                    <span class="step-num">1</span>
+                    <span class="step-title">Blood Bank Stocks</span>
+                    <span class="step-desc">Adds blood units &amp; alerts</span>
+                </button>
+                <button type="button" class="step-btn" id="step-2" onclick="activateStep(2, 'patient')">
+                    <span class="step-num">2</span>
+                    <span class="step-title">Patient Requests</span>
+                    <span class="step-desc">Searches stock &amp; posts need</span>
+                </button>
+                <button type="button" class="step-btn" id="step-3" onclick="activateStep(3, 'admin')">
+                    <span class="step-num">3</span>
+                    <span class="step-title">Admin Verifies</span>
+                    <span class="step-desc">Audits &amp; approves request</span>
+                </button>
+                <button type="button" class="step-btn" id="step-4" onclick="activateStep(4, 'bank')">
+                    <span class="step-num">4</span>
+                    <span class="step-title">Blood Bank Fulfills</span>
+                    <span class="step-desc">Dispatches &amp; deducts stock</span>
+                </button>
+            </div>
+
+            <div class="workflow-note" id="workflowNote">
+                Step 1: Blood Bank updates available blood units in MySQL and broadcasts urgent shortage notices.
+            </div>
+        </section>
+
+        <!-- Live blood stock preview -->
+        <section class="home-section">
+            <div class="section-head">
+                <h2>Live Blood Availability Preview</h2>
+                <p>Click a blood group pill to filter live stock fetched from MySQL via AJAX + JSON.</p>
+            </div>
+
+            <div class="bg-pills" id="bgPills">
+                <button type="button" class="bg-pill active" onclick="filterHomeStock('ALL', this)">All Groups</button>
+                <button type="button" class="bg-pill" onclick="filterHomeStock('O+', this)">O+</button>
+                <button type="button" class="bg-pill" onclick="filterHomeStock('O-', this)">O-</button>
+                <button type="button" class="bg-pill" onclick="filterHomeStock('A+', this)">A+</button>
+                <button type="button" class="bg-pill" onclick="filterHomeStock('A-', this)">A-</button>
+                <button type="button" class="bg-pill" onclick="filterHomeStock('B+', this)">B+</button>
+                <button type="button" class="bg-pill" onclick="filterHomeStock('B-', this)">B-</button>
+                <button type="button" class="bg-pill" onclick="filterHomeStock('AB+', this)">AB+</button>
+                <button type="button" class="bg-pill" onclick="filterHomeStock('AB-', this)">AB-</button>
+            </div>
+
+            <div class="stock-preview-grid" id="homeStockGrid">
+                <p style="text-align: center; color: #64748b; grid-column: 1 / -1;">Loading live stock from database...</p>
+            </div>
+        </section>
+    </main>
+
+    <div class="footer">
+        LifeFlow Blood Link &amp; Emergency Network &copy; CSC 3215 Web Technologies
+    </div>
+
+    <script src="View/JS/Home.js"></script>
+</body>
+</html>

@@ -1,0 +1,420 @@
+/* Stylesheet for Homepage (index.html) and Common Login */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background-color: #f1f5f9;
+    color: #1e293b;
+    padding-bottom: 40px;
+    line-height: 1.5;
+}
+
+/* Hero Banner */
+.hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #881337 100%);
+    color: #ffffff;
+    padding: 46px 20px 56px;
+    text-align: center;
+}
+
+.hero-inner {
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+.hero-pill {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #f8fafc;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+.hero h1 {
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 16px;
+    color: #e2e8f0;
+    max-width: 650px;
+    margin: 0 auto 24px;
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.btn-hero-light {
+    background-color: #ffffff;
+    color: #0f172a;
+    padding: 11px 22px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    transition: transform 0.15s ease;
+}
+
+.btn-hero-light:hover { transform: translateY(-2px); }
+
+.btn-hero-outline {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    padding: 11px 22px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-hero-outline:hover {
+    transform: translateY(-2px);
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Live Stats Strip */
+.live-strip {
+    max-width: 1020px;
+    width: 92%;
+    margin: -28px auto 26px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+}
+
+.live-stat {
+    padding: 16px 14px;
+    text-align: center;
+}
+
+.live-stat .value {
+    font-size: 24px;
+    font-weight: 800;
+    color: #1e3a8a;
+}
+
+.live-stat .label {
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-top: 2px;
+}
+
+/* Main Sections */
+.home-wrap {
+    width: 92%;
+    max-width: 1080px;
+    margin: 0 auto;
+}
+
+.home-section {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 26px 28px;
+    margin-bottom: 22px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    border: 1px solid #e2e8f0;
+}
+
+.section-head {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.section-head h2 {
+    color: #1e3a8a;
+    margin-bottom: 6px;
+    font-size: 23px;
+}
+
+.section-head p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* 3 Role Portal Cards */
+.portal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+}
+
+.portal-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-top: 5px solid #1e3a8a;
+    border-radius: 10px;
+    padding: 22px 20px;
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.portal-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(15, 23, 42, 0.1);
+}
+
+.portal-card.portal-patient { border-top-color: #b91c1c; }
+.portal-card.portal-bank { border-top-color: #0f766e; }
+.portal-card.portal-admin { border-top-color: #1e3a8a; }
+
+.portal-card.highlighted.portal-patient { border-color: #b91c1c; box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.2); background: #fff5f5; }
+.portal-card.highlighted.portal-bank { border-color: #0f766e; box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.2); background: #f0fdfa; }
+.portal-card.highlighted.portal-admin { border-color: #1e3a8a; box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.2); background: #eff6ff; }
+
+.portal-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 16px;
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+.portal-patient .portal-icon { background: #b91c1c; }
+.portal-bank .portal-icon { background: #0f766e; }
+.portal-admin .portal-icon { background: #1e3a8a; }
+
+.portal-card h3 { font-size: 19px; margin-bottom: 6px; color: #0f172a; }
+.portal-card p { font-size: 13.5px; color: #475569; margin-bottom: 14px; }
+
+.feature-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 18px;
+}
+
+.feature-tags span {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 999px;
+}
+
+.portal-actions {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.portal-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 10px 14px;
+    border-radius: 6px;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.portal-btn:hover { opacity: 0.92; }
+.portal-patient .portal-btn { background: #b91c1c; }
+.portal-bank .portal-btn { background: #0f766e; }
+.portal-admin .portal-btn { background: #1e3a8a; }
+
+.portal-sublink { text-align: center; font-size: 12.5px; color: #475569; }
+.portal-sublink a { color: #2563eb; font-weight: 600; text-decoration: none; }
+.portal-sublink a:hover { text-decoration: underline; }
+
+/* Interactive 4-Step Workflow */
+.stepper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.step-btn {
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 14px 12px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.16s ease;
+}
+
+.step-btn:hover { border-color: #2563eb; background: #eff6ff; }
+.step-btn.active { background: #1e3a8a; border-color: #1e3a8a; color: #ffffff; }
+
+.step-num {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    line-height: 24px;
+    text-align: center;
+    border-radius: 50%;
+    background: #1e3a8a;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    margin-right: 6px;
+}
+
+.step-btn.active .step-num { background: #ffffff; color: #1e3a8a; }
+.step-title { font-weight: 700; font-size: 14px; }
+.step-desc { display: block; font-size: 12px; color: #64748b; margin-top: 4px; }
+.step-btn.active .step-desc { color: #dbeafe; }
+
+.workflow-note {
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    padding: 12px 15px;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #1e3a8a;
+    font-weight: 600;
+}
+
+/* Blood Group Filter Pills */
+.bg-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.bg-pill {
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.bg-pill:hover,
+.bg-pill.active { background: #b91c1c; border-color: #b91c1c; color: #ffffff; }
+
+.stock-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+}
+
+.stock-chip {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px 14px;
+    background: #f8fafc;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.stock-chip .bg-badge {
+    background: #fee2e2;
+    color: #991b1b;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    min-width: 48px;
+    text-align: center;
+}
+
+/* Common Login Card Styles */
+.header {
+    background-color: #0f172a;
+    color: #ffffff;
+    text-align: center;
+    padding: 22px 16px;
+}
+
+.header p { margin-top: 6px; font-size: 14px; color: #cbd5e1; }
+
+.top-backbar {
+    max-width: 520px;
+    width: 92%;
+    margin: 18px auto 10px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 13.5px;
+}
+
+.container.narrow {
+    width: 92%;
+    max-width: 520px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 26px 28px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+}
+
+.role-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.role-tab {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 7px 10px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 700;
+}
+.role-tab.active-common { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+
+label { display: block; font-weight: 600; margin-top: 10px; margin-bottom: 5px; font-size: 14px; color: #334155; }
+input[type="text"], input[type="password"] {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid #94a3b8;
+    border-radius: 5px;
+    font-size: 14px;
+}
+input:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+.error { display: block; color: #dc2626; font-size: 13px; min-height: 16px; margin-top: 3px; }
+.alert { padding: 11px 14px; border-radius: 6px; margin-bottom: 16px; font-size: 14px; font-weight: 600; }
+.alert-success { background: #dcfce7; color: #166534; }
+.alert-error { background: #fee2e2; color: #991b1b; }
+.btn { display: inline-block; padding: 10px 16px; border: none; border-radius: 5px; cursor: pointer; font-weight: 600; font-size: 14px; }
+.btn-primary { background: #0f172a; color: #ffffff; }
+.link { color: #2563eb; font-weight: 600; text-decoration: none; }
+.link:hover { text-decoration: underline; }
+.footer { text-align: center; margin-top: 26px; color: #64748b; font-size: 13px; }
